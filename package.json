@@ -1,0 +1,12 @@
+{
+  "name": "painel-metas-360",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Painel de metas com backend simples para a 360 Consultoria.",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

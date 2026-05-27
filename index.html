@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>360 Consultoria | Painel de Metas</title>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+    <link rel="stylesheet" href="./styles.css?v=3" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar" aria-label="Navegação principal">
+        <div class="brand">
+          <div class="brand-mark">
+            <img src="./assets/logo-360-consultoria.png" alt="360 Consultoria Empresarial" />
+          </div>
+          <div>
+            <strong>Painel de Metas</strong>
+            <span>360 Consultoria Empresarial</span>
+          </div>
+        </div>
+
+        <nav class="nav-stack" aria-label="Seções">
+          <a class="nav-item is-active" href="#dashboard">
+            <i data-lucide="layout-dashboard"></i>
+            Painel
+          </a>
+          <a class="nav-item" href="#importacao">
+            <i data-lucide="upload-cloud"></i>
+            Importação
+          </a>
+          <a class="nav-item" href="#lancamentos">
+            <i data-lucide="target"></i>
+            Lançamentos
+          </a>
+        </nav>
+
+        <section class="sidebar-panel">
+          <span class="eyebrow">Cliente</span>
+          <input id="clientName" class="client-input" type="text" autocomplete="off" />
+          <span id="syncStatus" class="sync-status">Conectando ao servidor...</span>
+          <button id="clearData" class="ghost-button" type="button">
+            <i data-lucide="trash-2"></i>
+            Limpar dados
+          </button>
+        </section>
+      </aside>
+
+      <section class="workspace">
+        <header class="topbar">
+          <div>
+            <span class="eyebrow">Painel anual</span>
+            <h1>Acompanhamento de metas</h1>
+          </div>
+          <div class="toolbar">
+            <label class="select-wrap">
+              <span>Ano</span>
+              <select id="yearFilter"></select>
+            </label>
+            <button id="exportCsv" class="icon-button" type="button" title="Exportar CSV" aria-label="Exportar CSV">
+              <i data-lucide="download"></i>
+            </button>
+          </div>
+        </header>
+
+        <section id="dashboard" class="hero-dashboard" aria-label="Resumo de metas">
+          <div class="hero-copy">
+            <span class="eyebrow">Visão executiva</span>
+            <h2 id="heroTitle">Metas mensais, anuais e por categoria</h2>
+            <p id="heroSubtitle">Importe metas e acompanhe realizado, saldo e desempenho mês a mês.</p>
+          </div>
+
+          <div class="kpi-grid" aria-label="Indicadores principais">
+            <article class="metric-card">
+              <span>Meta 1 anual</span>
+              <strong id="annualTarget">R$ 0</strong>
+              <small id="annualTargetHint">0 meses planejados</small>
+            </article>
+            <article class="metric-card">
+              <span>Realizado</span>
+              <strong id="annualActual">R$ 0</strong>
+              <small id="annualActualHint">0% da Meta 1</small>
+            </article>
+            <article class="metric-card">
+              <span>Saldo</span>
+              <strong id="annualGap">R$ 0</strong>
+              <small id="annualGapHint">para cumprir a meta anual</small>
+            </article>
+            <article class="metric-card accent">
+              <span>Melhor mês</span>
+              <strong id="bestMonth">-</strong>
+              <small id="bestMonthHint">Sem dados até agora</small>
+            </article>
+          </div>
+        </section>
+
+        <section class="content-grid">
+          <article class="panel progress-panel">
+            <div class="panel-head">
+              <div>
+                <span class="eyebrow">Evolução</span>
+                <h3>Realizado vs. Meta 1 por mês</h3>
+              </div>
+              <div class="legend">
+                <span><b class="dot target"></b>Meta 1</span>
+                <span><b class="dot actual"></b>Realizado</span>
+              </div>
+            </div>
+            <div id="monthlyChart" class="monthly-chart" aria-label="Gráfico mensal"></div>
+          </article>
+
+          <article class="panel categories-panel">
+            <div class="panel-head">
+              <div>
+                <span class="eyebrow">Categorias</span>
+                <h3>Metas 1, 2 e 3</h3>
+              </div>
+            </div>
+            <div id="categoryChart" class="category-chart" aria-label="Resumo por categoria"></div>
+          </article>
+        </section>
+
+        <section id="importacao" class="panel import-panel">
+          <div class="panel-head">
+            <div>
+              <span class="eyebrow">Entrada de dados</span>
+              <h3>Importar metas por arquivo</h3>
+            </div>
+            <button id="downloadTemplate" class="soft-button" type="button">
+              <i data-lucide="file-spreadsheet"></i>
+              Modelo CSV
+            </button>
+          </div>
+
+          <div id="dropZone" class="drop-zone">
+            <input id="fileInput" type="file" accept=".xlsx,.xls,.csv,.docx,.pdf" />
+            <i data-lucide="file-up"></i>
+            <strong>Solte um arquivo ou clique para importar</strong>
+            <span>Excel, CSV, Word (.docx) ou PDF com colunas de mês, ano, meta 1, meta 2 e meta 3.</span>
+          </div>
+
+          <div id="importStatus" class="status-line" role="status"></div>
+          <div id="previewWrap" class="preview-wrap is-hidden">
+            <div class="panel-head compact">
+              <h4>Prévia detectada</h4>
+              <button id="saveImport" class="primary-button" type="button">
+                <i data-lucide="check"></i>
+                Salvar metas
+              </button>
+            </div>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Mês</th>
+                    <th>Ano</th>
+                    <th>Meta 1</th>
+                    <th>Meta 2</th>
+                    <th>Meta 3</th>
+                  </tr>
+                </thead>
+                <tbody id="previewRows"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="lancamentos" class="panel launch-panel">
+          <div class="panel-head">
+            <div>
+              <span class="eyebrow">Operação</span>
+              <h3>Lançar valores realizados do mês</h3>
+            </div>
+          </div>
+
+          <form id="actualForm" class="actual-form">
+            <label>
+              Mês
+              <select id="actualMonth"></select>
+            </label>
+            <label>
+              Ano
+              <input id="actualYear" type="number" min="2020" max="2100" />
+            </label>
+            <label>
+              Realizado do mês
+              <input id="actual1" type="number" min="0" step="0.01" />
+            </label>
+            <button class="primary-button" type="submit">
+              <i data-lucide="save"></i>
+              Registrar
+            </button>
+          </form>
+
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Mês</th>
+                  <th>Realizado</th>
+                  <th>Meta 1</th>
+                  <th>Meta 2</th>
+                  <th>Meta 3</th>
+                  <th>%</th>
+                  <th>Situação</th>
+                </tr>
+              </thead>
+              <tbody id="goalRows"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="./app.js?v=3"></script>
+  </body>
+</html>
